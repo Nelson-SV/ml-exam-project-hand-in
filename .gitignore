@@ -1,0 +1,10 @@
+node_modules/
+.env
+.DS_Store
+
+# run artefacts
+logs/
+output/
+reports/
+eval/results/
+*.pdf

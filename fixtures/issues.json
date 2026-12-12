@@ -1,0 +1,58 @@
+[
+  {
+    "number": 1,
+    "title": "Can't sign in if my email has capital letters",
+    "body": "I registered as Sam.Lee@example.com and the login page says wrong email or password unless I type it exactly like that. Fixed: the email is now trimmed and lowercased before the lookup.",
+    "state": "closed",
+    "labels": ["bug", "auth"]
+  },
+  {
+    "number": 2,
+    "title": "Export my notes as Markdown",
+    "body": "It would be great to download all my notes as .md files so I can keep a backup or move them into another tool.",
+    "state": "open",
+    "labels": ["feature-request", "notes"]
+  },
+  {
+    "number": 3,
+    "title": "Wrong date on notes written late at night",
+    "body": "I'm in Auckland (UTC+13). A note I wrote just after midnight on 6 March says \"Created 5/3/2026\". The created date is a day behind until about 1pm my time, so it looks like it uses UTC instead of my local time zone.",
+    "state": "open",
+    "labels": ["bug", "notes"]
+  },
+  {
+    "number": 4,
+    "title": "Note count says 12 but I can only find 11",
+    "body": "The heading says I have 12 notes, but when I page through the list there are only 11. The one that should be at the very bottom of the final page (my oldest note) is never shown. Searching for it still works, so it isn't deleted.",
+    "state": "open",
+    "labels": ["bug", "notes"]
+  },
+  {
+    "number": 5,
+    "title": "Can I share a note with a colleague?",
+    "body": "Is there a way to send someone a link to one of my notes? I couldn't find a share button anywhere.",
+    "state": "closed",
+    "labels": ["question", "notes"]
+  },
+  {
+    "number": 6,
+    "title": "Search results should show the newest notes first",
+    "body": "The normal list is newest first, but search results seem to come back oldest first. With lots of matches I have to scroll to the bottom to find recent ones.",
+    "state": "open",
+    "labels": ["bug", "search"]
+  },
+  {
+    "number": 7,
+    "title": "All notes disappeared after the server was restarted",
+    "body": "After the maintenance restart my account and notes were gone. Closing: the demo version keeps data in memory only, and persistent storage is not planned for now.",
+    "state": "closed",
+    "labels": ["wontfix", "storage"]
+  },
+  {
+    "number": 8,
+    "title": "Password reset email takes ages to arrive",
+    "body": "I clicked \"forgot password\" and the email with the link only showed up about 20 minutes later. The link itself worked.",
+    "state": "open",
+    "labels": ["bug", "auth"]
+  }
+]

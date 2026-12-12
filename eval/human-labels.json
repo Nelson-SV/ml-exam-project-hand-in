@@ -1,0 +1,10 @@
+{
+  "evaluation": "final-2026-12-10",
+  "labels": {
+    "C01": "fail",
+    "C02": "pass",
+    "C03": "fail",
+    "C06": "fail",
+    "C10": "fail"
+  }
+}

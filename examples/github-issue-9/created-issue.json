@@ -1,0 +1,13 @@
+{
+  "title": "Password reset redirects to dashboard without setting session cookie",
+  "body": "Steps to reproduce:\n1. Use the \"Forgot password\" flow and set a new password.\n2. After submitting the new password, the app redirects to `/dashboard`.\n3. The page is blank, showing no notes or UI.\n\nExpected behavior:\n- After resetting the password, the user should be signed in automatically and see their dashboard.\n\nActual behavior:\n- The server creates a new session (`createSession`) but does not set the `session` cookie before redirecting, so the client is unauthenticated.\n\nRelevant code:\n- `src/auth/passwordReset.ts` creates a session but never calls `res.cookie`.\n- `src/auth/login.ts` correctly sets the cookie after login.\n\nSuggested fix:\n- After creating the session in `handlePasswordReset`, set the cookie similarly to the login flow:\n```ts\nres.cookie(\"session\", session.token, { httpOnly: true, maxAge: SESSION_TTL_MS });\nres.redirect(\"/dashboard\");\n```",
+  "labels": [
+    "bug",
+    "auth"
+  ],
+  "repo": "Nelson-SV/ml-exam-project-demo",
+  "number": 9,
+  "url": "https://github.com/Nelson-SV/ml-exam-project-demo/issues/9",
+  "run_id": "2026-12-09T22-24-18-435Z_C01",
+  "created_at": "2026-12-09T22:26:16.758Z"
+}

@@ -1,0 +1,9 @@
+.env
+.env.*
+node_modules
+*.pdf
+logs/
+output/
+reports/
+eval/results/
+.git

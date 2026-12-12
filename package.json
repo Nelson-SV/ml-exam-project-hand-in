@@ -1,0 +1,25 @@
+{
+  "name": "bug-triage-agent",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "triage": "tsx --env-file-if-exists=.env src/cli.ts",
+    "eval": "tsx --env-file-if-exists=.env eval/run.ts",
+    "regrade": "tsx --env-file-if-exists=.env eval/regrade.ts",
+    "smoke": "tsx --env-file-if-exists=.env scripts/smoke.ts",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@openai/agents": "^0.21.0",
+    "openai": "^7.71.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

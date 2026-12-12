@@ -1,0 +1,20 @@
+# One service. Usage: see README.md
+services:
+  app:
+    build: .
+    image: bug-triage-agent-dev
+    working_dir: /app
+    volumes:
+      - ./:/app # only the project folder: never the home folder, never the Docker socket
+    env_file:
+      - path: .env # keys come in at run time, never baked into the image
+        required: false
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # Ollama runs on the host
+    user: node
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    stdin_open: true # the CLI's approve/reject prompt needs a TTY
+    tty: true
+    # No ports published. Outbound network stays on (Groq, GitHub).

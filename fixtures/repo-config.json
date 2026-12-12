@@ -1,0 +1,6 @@
+{
+  "labels": ["bug", "duplicate", "needs-info", "feature-request", "question", "wontfix",
+             "auth", "notes", "search", "ui", "storage"],
+  "components": ["auth", "notes", "search", "storage", "ui", "utils"],
+  "severities": ["critical", "high", "medium", "low", "none"]
+}
