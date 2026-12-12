@@ -100,6 +100,8 @@ docker compose run --rm app npm run triage -- output/report.json
 
 The CLI prints the result and asks `[a]pprove / [r]eject`. In local mode an approved `new_bug` is recorded in `output/created-issues.json` (in GitHub mode it becomes a real issue, see below). Other decisions, and rejected results, are archived to `output/archive/`.
 
+On Groq's free tier you will probably see lines like `LLM request got HTTP 429; retry 1/3 in 9000 ms` before the result. That's expected: one triage uses about 14k tokens, more than the free tier's 8k tokens per minute, so the app waits and retries each request automatically (up to 3 times). A triage can take a minute or two.
+
 ### Where results go
 
 | Path | What |
