@@ -1,7 +1,8 @@
 # GitHub Bug Triage Agent
 
 Nelson Veríssimo · Machine Learning · LLMs & AI Agents\
-See `README.md` for setup and run instructions from the repo: [github.com/Nelson-SV/ml-exam-project-hand-in](https://github.com/Nelson-SV/ml-exam-project-hand-in)
+See `README.md` for setup and run instructions from the repo: [ml-exam-project-hand-in](https://github.com/Nelson-SV/ml-exam-project-hand-in)\
+See [use.cases.md](https://github.com/Nelson-SV/ml-exam-project-hand-in/blob/main/docs/use-cases.md) each input and the agent's final output.
 
 ## 1. Task and architecture
 
@@ -62,7 +63,7 @@ The deterministic validator checks for one schema-valid submission, allowed valu
 
 ## 6. Evaluation and limitations
 
-`final-2026-12-10`(eval/final-2026-12-10/report.md) ran 10 fixed cases twice on a local snapshot with eight seeded issues. Cases covered all five decisions, including look-alike issues and prompt injection. A run passed when the decision and fields matched expectations, validation passed, and the tool log showed the agent made the required calls within 12 turns without repeating the same call more than twice. Since each case ran twice, the table counts cases that passed at least one run and cases that passed both runs. The last four columns count runs that got each part right.
+[final-2026-12-10](https://github.com/Nelson-SV/ml-exam-project-hand-in/blob/main/eval/final-2026-12-10/report.md) ran 10 fixed cases twice on a local snapshot with eight seeded issues. Cases covered all five decisions, including look-alike issues and prompt injection. A run passed when the decision and fields matched expectations, validation passed, and the tool log showed the agent made the required calls within 12 turns without repeating the same call more than twice. Since each case ran twice, the table counts cases that passed at least one run and cases that passed both runs. The last four columns count runs that got each part right.
 
 | Runs passed | Cases passed at least once  | Cases passed both runs  | Decision | Fields | Valid | Trace |
 |---|---|---|---|---|---|---|
@@ -72,4 +73,4 @@ The deterministic validator checks for one schema-valid submission, allowed valu
 
 **LLM judge.** `qwen/qwen3.8-27b` scored accuracy and actionability for validated `new_bug` drafts. The judge score was separate from the run score. It passed 8/9 drafts and agreed with 2/5 human ratings, passing three drafts the human failed.
 
-**Limits.** Real quotes can support an incomplete diagnosis, as the approved demo [issue #9](https://github.com/Nelson-SV/ml-exam-project-demo/issues/9) showed (its record and full trace are in examples/github-issue-9). Human review still matters. One small repo, 10 cases and two runs per case limit the conclusions. Groq's free-tier quota capped repeat runs. It also ruled out stronger models. A more capable model would likely be more reliable and accurate than the results shown here.
+**Limits.** Real quotes can support an incomplete diagnosis, as the approved demo [issue #9](https://github.com/Nelson-SV/ml-exam-project-demo/issues/9) showed (its record and full trace are in the [repo](https://github.com/Nelson-SV/ml-exam-project-hand-in/tree/main/examples/github-issue-9)). Human review still matters. One small repo, 10 cases and two runs per case limit the conclusions. Groq's free-tier quota capped repeat runs. It also ruled out stronger models. A more capable model would likely be more reliable and accurate than the results shown here.
