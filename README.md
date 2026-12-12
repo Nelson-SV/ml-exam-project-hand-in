@@ -75,13 +75,30 @@ Don't run `npm install` on the host: `node_modules/` holds Linux binaries for th
 
 ## How to run
 
-Each command runs the agent on the evaluation cases in [eval/cases.json](eval/cases.json) (C01–C10), grades every run with the four code graders, and, when the result is a validated `new_bug`, has the LLM judge grade its issue draft.
-
 | What | Command |
 |---|---|
+| Unit tests (no LLM calls) | `docker compose run --rm -T app npm test` |
 | Smoke test: the configured model can call a tool and return typed output | `docker compose run --rm -T app npm run smoke` |
-| All 10 cases, one run each | `docker compose run --rm -T app npm run eval -- --k 1 --pause-ms 20000` |
-| One case, one run (here C02) | `docker compose run --rm -T app npm run eval -- --cases C02 --k 1` |
+| All 10 evaluation cases, one run each | `docker compose run --rm -T app npm run eval -- --k 1 --pause-ms 20000` |
+| One evaluation case, one run (here C02) | `docker compose run --rm -T app npm run eval -- --cases C02 --k 1` |
+| Triage one report, with human approval | `docker compose run --rm app npm run triage -- output/report.json` (see below) |
+
+The `eval` commands run the agent on the cases in [eval/cases.json](eval/cases.json) (C01–C10), grade every run with the four code graders, and, when the result is a validated `new_bug`, have the LLM judge grade its issue draft.
+
+### Triage one report
+
+A report is a JSON file `{"id": "...", "title": "...", "body": "..."}`. With `TRIAGE_BACKEND=local` the agent investigates the demo app in `fixtures/`:
+
+```sh
+mkdir -p output
+cat > output/report.json <<'EOF'
+{"id": "R1", "title": "Search blows up with an empty box",
+ "body": "If I hit Search without typing anything I just get \"Search failed\"."}
+EOF
+docker compose run --rm app npm run triage -- output/report.json
+```
+
+The CLI prints the result and asks `[a]pprove / [r]eject`. In local mode an approved `new_bug` is recorded in `output/created-issues.json` (in GitHub mode it becomes a real issue, see below). Other decisions, and rejected results, are archived to `output/archive/`.
 
 ### Where results go
 
@@ -115,15 +132,6 @@ The evaluation always uses the local fixtures. In GitHub mode the same agent inv
    ```sh
    docker compose run --rm app npx tsx scripts/seed-github.ts
    ```
-4. Triage a report. It is a JSON file `{"id": "...", "title": "...", "body": "..."}`:
-   ```sh
-   mkdir -p output
-   cat > output/report.json <<'EOF'
-   {"id": "R1", "title": "Search blows up with an empty box",
-    "body": "If I hit Search without typing anything I just get \"Search failed\"."}
-   EOF
-   docker compose run --rm app npm run triage -- output/report.json
-   ```
-   The CLI prints the result and asks `[a]pprove / [r]eject`. Approving a `new_bug` creates the issue and prints its URL. Other decisions, and rejected results, are archived to `output/archive/`.
+4. Triage a report exactly as in [Triage one report](#triage-one-report). Approving a `new_bug` now creates the issue in your repository and prints its URL.
 
 Set `TRIAGE_BACKEND=local` again before running the evaluation.

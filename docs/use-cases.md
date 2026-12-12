@@ -2,6 +2,8 @@
 
 Each evaluation case: the bug report sent to the agent, and the final output of run 1 (model `openai/gpt-oss-120b`). Expected answers are in [eval/cases.json](../eval/cases.json).
 
+> The run traces referenced below (`logs/...`) are not included in this repository. The per-case results and grader output are in [eval/final-2026-12-10/report.md](../eval/final-2026-12-10/report.md).
+
 ## C01: Blank page after resetting password
 
 Expected decision: `new_bug`. Run 1: failed ❌ (trace: `logs/2026-12-09T23-02-59-295Z_C01.md`).
